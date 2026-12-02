@@ -241,6 +241,10 @@ describe('SessionRouteFrame', () => {
       renderHeader();
 
       await user.click(await screen.findByRole('button', { name: 'Move to Proofing' }));
+      expect(moves).toEqual([]);
+      await user.click(
+        within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Move to Proofing' }),
+      );
 
       expect(await screen.findByRole('button', { name: 'Change stage from Proofing' })).toBeInTheDocument();
       expect(moves).toEqual([
@@ -262,6 +266,9 @@ describe('SessionRouteFrame', () => {
 
       await user.click(await screen.findByRole('button', { name: 'Change stage from Writing' }));
       await user.click(await screen.findByRole('menuitemradio', { name: 'Move to Proofing' }));
+      await user.click(
+        within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Move to Proofing' }),
+      );
 
       expect(await screen.findByText('Proofing needs an editor to sign off first')).toBeInTheDocument();
       expect(await screen.findByRole('button', { name: 'Change stage from Writing' })).toBeInTheDocument();
